@@ -31,7 +31,15 @@ if st.button("Start Security Scan"):
 
             results = check_security_headers(url)
 
-        st.subheader("Security Header Results")
+        st.subheader("SSL/TLS Certificate Results")
+
+ssl_results = check_ssl_certificate(url)
+
+if "Error" in ssl_results:
+    st.error(ssl_results["Error"])
+else:
+    for detail, value in ssl_results.items():
+        st.write(f"**{detail}:** {value}")
 
         if "Error" in results:
             st.error(results["Error"])
