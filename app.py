@@ -1,6 +1,6 @@
 
 import streamlit as st
-from scanner import check_security_headers
+from ssl_checker import check_security_headers
 
 st.set_page_config(
     page_title="VulnScan Lite",
