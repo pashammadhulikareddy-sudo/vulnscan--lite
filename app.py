@@ -127,7 +127,21 @@ if st.button("🔍 Start Security Scan"):
 
                 if ssl_results.get("SSL Status") == "Valid":
                     st.success("SSL certificate verification successful!")
+# Security Score
+st.header("3. Overall Security Score")
 
+header_score = sum(
+    10 for status in header_results.values()
+    if status == "Present"
+)
+
+ssl_score = 70 if ssl_results.get("SSL Status") == "Valid" else 0
+
+total_score = header_score + ssl_score
+
+st.metric("Security Score", f"{total_score}/100")
+
+st.progress(total_score / 100)
             # Final message
             st.divider()
 
