@@ -1,4 +1,6 @@
+
 import streamlit as st
+from scanner import check_security_headers
 
 st.set_page_config(
     page_title="VulnScan Lite",
@@ -14,15 +16,31 @@ st.warning(
     "This tool performs passive analysis only."
 )
 
-st.write("Welcome to VulnScan Lite!")
-
 url = st.text_input(
-    "Enter your website URL",
+    "Enter website URL",
     placeholder="https://example.com"
 )
 
 if st.button("Start Security Scan"):
-    if url:
-        st.info("Scanner setup is ready!")
+
+    if not url.startswith("https://"):
+        st.error("Please enter a valid HTTPS URL.")
+
     else:
-        st.error("Please enter a website URL.")
+        with st.spinner("Scanning website..."):
+
+            results = check_security_headers(url)
+
+        st.subheader("Security Header Results")
+
+        if "Error" in results:
+            st.error(results["Error"])
+
+        else:
+            for header, status in results.items():
+
+                if status == "Present":
+                    st.success(f"{header}: Present")
+
+                else:
+                    st.error(f"{header}: Missing")
